@@ -1,0 +1,5 @@
+<!-- Merge these keys into the generated ios/Runner/Info.plist (do not replace the generated plist). -->
+<key>NSCameraUsageDescription</key><string>PixaCut uses the camera when you choose to capture media for your project.</string>
+<key>NSMicrophoneUsageDescription</key><string>PixaCut uses the microphone when you choose to record a voiceover.</string>
+<key>NSPhotoLibraryUsageDescription</key><string>PixaCut lets you select media to edit in your project.</string>
+<key>NSPhotoLibraryAddUsageDescription</key><string>PixaCut can save exported media to your photo library.</string>

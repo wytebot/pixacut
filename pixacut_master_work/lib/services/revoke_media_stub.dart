@@ -1,0 +1,1 @@
+void revokeMediaBlob(String ref){}
