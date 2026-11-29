@@ -1,0 +1,29 @@
+{
+  "name": "pixcut-capacitor-shell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capacitor wrapper for the PixaCut Flutter web build",
+  "scripts": {
+    "build:web": "node scripts/check-config.mjs && cd .. && flutter build web --release --no-web-resources-cdn --dart-define=PIX_API_BASE_URL=$PIX_API_BASE_URL",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android",
+    "cap:run": "npx cap run android",
+    "check:config": "node scripts/check-config.mjs",
+    "build:debug-apk": "bash scripts/build-android.sh debug",
+    "build:release-aab": "bash scripts/build-android.sh release"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/camera": "^6.0.2",
+    "@capacitor/filesystem": "^6.1.2",
+    "@capacitor/haptics": "^6.0.2",
+    "@capacitor/keyboard": "^6.0.2",
+    "@capacitor/share": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

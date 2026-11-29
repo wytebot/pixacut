@@ -1,0 +1,12 @@
+{
+  "appId": "com.pixacut.editor",
+  "appName": "PixaCut",
+  "webDir": "../build/web",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

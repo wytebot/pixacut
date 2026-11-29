@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="PixaCut is a clean video and image editing workspace.">
+  <meta name="theme-color" content="#101114">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/pixcut-icon.svg">
+  <link rel="apple-touch-icon" href="assets/pixcut-icon-192.png">
+  <title>PixaCut</title>
+</head>
+<body>
+  <script src="pixcut-capacitor-bridge.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // The installed Capacitor app serves assets from the APK, so a service worker only risks stale caches there.
+    const inCapacitorApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      if (inCapacitorApp) {
+        navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
+      } else {
+        window.addEventListener('load', () => navigator.serviceWorker.register('pixcut-sw.js').catch(() => {}));
+      }
+    }
+  </script>
+</body>
+</html>
